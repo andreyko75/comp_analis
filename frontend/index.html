@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ конкурентов</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Анализ конкурентов</h1>
+            <p class="subtitle">Мультимодальный ассистент для анализа конкурентов</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="text">📝 Текст</button>
+            <button class="tab-btn" data-tab="image">🖼️ Изображение</button>
+            <button class="tab-btn" data-tab="site">🌐 Сайт</button>
+            <button class="tab-btn" data-tab="history">📚 История</button>
+        </nav>
+
+        <!-- Вкладка Текст -->
+        <div class="tab-content active" id="tab-text">
+            <div class="form-group">
+                <label for="text-input">Введите текст для анализа:</label>
+                <textarea id="text-input" rows="10" placeholder="Вставьте текст о конкуренте..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="text-context">Контекст (опционально):</label>
+                <input type="text" id="text-context" placeholder="Дополнительный контекст...">
+            </div>
+            <button class="btn-primary" onclick="analyzeText()">Анализировать</button>
+            <div id="text-result" class="result"></div>
+        </div>
+
+        <!-- Вкладка Изображение -->
+        <div class="tab-content" id="tab-image">
+            <div class="form-group">
+                <label for="image-input">Выберите изображение:</label>
+                <input type="file" id="image-input" accept="image/*">
+                <div id="image-preview" class="image-preview"></div>
+            </div>
+            <button class="btn-primary" onclick="analyzeImage()">Анализировать</button>
+            <div id="image-result" class="result"></div>
+        </div>
+
+        <!-- Вкладка Сайт -->
+        <div class="tab-content" id="tab-site">
+            <div class="form-group">
+                <label for="site-url">URL сайта:</label>
+                <input type="url" id="site-url" placeholder="https://example.com">
+            </div>
+            <button class="btn-primary" onclick="analyzeSite()">Анализировать</button>
+            <div id="site-result" class="result"></div>
+        </div>
+
+        <!-- Вкладка История -->
+        <div class="tab-content" id="tab-history">
+            <div class="history-header">
+                <h2>История запросов</h2>
+                <button class="btn-secondary" onclick="clearHistory()">Очистить историю</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- Индикатор загрузки -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p id="loading-text">Анализирую...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
